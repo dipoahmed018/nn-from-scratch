@@ -44,9 +44,26 @@ def main():
     h2_size: int = 18
     o_size: int = 10
 
-    W1 = np.random.randn(input_size, h1_size) * np.sqrt(2 / input_size)
-    W2 = np.random.randn(h1_size, h2_size) * np.sqrt(2 / h1_size)
-    W3 = np.random.randn(h2_size, o_size) * np.sqrt(2 / h2_size)
+    w1 = np.random.randn(input_size, h1_size) * np.sqrt(2 / input_size)
+    w2 = np.random.randn(h1_size, h2_size) * np.sqrt(2 / h1_size)
+    w3 = np.random.randn(h2_size, o_size) * np.sqrt(2 / h2_size)
+    layers = [w1, w2, w3]
+
+    for i, image in enumerate(images):
+        # Hidden layer
+        z = image
+        for layer in layers[:-1]:
+            z = z @ layer
+            z = np.maximum(0, z)
+
+        # outpt layer and softamx
+        z = z @ layers[-1]
+        exp_z = np.exp(z)
+        probability = exp_z / np.sum(exp_z)
+
+        # Error calculation MSE
+        error = labels[i] - probability
+        mse = np.mean(error ** 2)
 
 
 if __name__ == "__main__":
